@@ -7,6 +7,7 @@
 #define LOG_TAG "audio_amplifier"
 //#define LOG_NDEBUG 0
 
+#include <cutils/properties.h>
 #include <cutils/str_parms.h>
 #include <dlfcn.h>
 #include <hardware/audio_amplifier.h>
@@ -14,6 +15,7 @@
 #include <log/log.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/types.h>
 
 /* clang-format off */
@@ -181,6 +183,13 @@ static int amp_module_open(const hw_module_t* module, const char* name, hw_devic
     if (strcmp(name, AMPLIFIER_HARDWARE_INTERFACE)) {
         ALOGE("%s:%d: %s does not match amplifier hardware interface name\n", __func__, __LINE__,
               name);
+        return -ENODEV;
+    }
+
+    char smartamp[PROPERTY_VALUE_MAX];
+    property_get("ro.boot.smartamp", smartamp, "");
+    if (strcmp(smartamp, "nxp")) {
+        ALOGI("%s: smartamp is '%s', not nxp, skipping TFA98XX feedback", __func__, smartamp);
         return -ENODEV;
     }
 
