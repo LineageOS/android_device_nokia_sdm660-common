@@ -192,9 +192,6 @@ vendor.usb.rndis.func.name=rndis_bam
 vendor.usb.use_ffs_mtp=1
 vendor.usb.use_gadget_hal=1
 
-# Verity
-ro.apk_verity.mode=2
-
 # Watchdog
 ro.hw_timeout_multiplier=3
 
